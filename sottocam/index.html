@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SottoCam Installer</title>
+<meta name="description" content="Install the SottoCam firmware on a Seeed XIAO ESP32-S3 Sense from your browser, then pair it with Sotto on Apple Watch.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --fg: #1d1c19; --muted: #66625a; --line: #e2dfd6;
+    --accent: #c2410c; --accent-fg: #ffffff; --ok: #15803d; --code: #efece4;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151412; --card: #1f1d1a; --fg: #ece9e2; --muted: #a39e93; --line: #34312c;
+      --accent: #fb8b4b; --accent-fg: #1a0d05; --ok: #4ade80; --code: #2a2723; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --card: #1f1d1a; --fg: #ece9e2; --muted: #a39e93; --line: #34312c;
+    --accent: #fb8b4b; --accent-fg: #1a0d05; --ok: #4ade80; --code: #2a2723; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding-block: 40px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 640px; margin: 0 auto; display: grid; gap: 20px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 6px 0 0; }
+  .zh { color: var(--muted); font-size: 0.92em; display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; min-width: 0; }
+  .card h2 { font-size: 1.05rem; margin: 0; }
+  ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+  li::marker { color: var(--accent); font-weight: 700; }
+  .install { display: grid; gap: 10px; justify-items: start; }
+  esp-web-install-button button[slot="activate"] {
+    font: 600 1rem/1 inherit; background: var(--accent); color: var(--accent-fg);
+    border: 0; border-radius: 10px; padding: 14px 22px; cursor: pointer;
+  }
+  .warn { color: var(--accent); font-weight: 600; margin: 0; }
+  code { background: var(--code); border-radius: 5px; padding: 1px 6px; font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .light { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; vertical-align: -0.05em; margin: 0 2px; }
+  .gray { background: #9ca3af; } .green { background: var(--ok); }
+  details { border-top: 1px solid var(--line); padding-top: 10px; }
+  details + details { margin-top: -2px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 0; }
+  footer { color: var(--muted); font-size: 0.85rem; text-align: center; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SottoCam Installer</h1>
+    <p class="sub">Put the SottoCam firmware on a Seeed XIAO ESP32-S3 Sense, then pair it with Sotto on your Apple Watch.
+      <span class="zh">把 SottoCam 固件装进 XIAO ESP32-S3 Sense,再和手表上的腕语配对。</span></p>
+  </header>
+
+  <section class="card">
+    <h2>1 · Install the firmware <span class="zh">安装固件</span></h2>
+    <ol>
+      <li>Use <b>Chrome</b> or <b>Edge</b> on a Mac or Windows computer.
+        <span class="zh">在电脑上用 Chrome 或 Edge 打开本页(Safari、Firefox 不支持)。</span></li>
+      <li>Plug the camera board into the computer with a USB-C <b>data</b> cable.
+        <span class="zh">用能传数据的 USB-C 线把相机主板接到电脑。</span></li>
+      <li>Click <b>Install</b>, choose the port that appears (often “USB JTAG/serial debug unit” or <code>usbmodem…</code>), and confirm. It takes about 30 seconds.
+        <span class="zh">点「Install」,在弹窗里选出现的端口,确认后等约 30 秒。</span></li>
+    </ol>
+    <div class="install">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate">Install SottoCam</button>
+        <p slot="unsupported" class="warn">This browser can't reach USB devices. Open this page in Chrome or Edge on a computer.<span class="zh">这个浏览器不能连 USB。请在电脑上用 Chrome 或 Edge 打开。</span></p>
+        <p slot="not-allowed" class="warn">USB access needs a secure page. Open the https:// address of this page.<span class="zh">需要 https 页面才能连 USB。</span></p>
+      </esp-web-install-button>
+    </div>
+    <p class="sub">When it finishes, the board restarts and is ready. You can unplug it and run it from its battery.
+      <span class="zh">装完自动重启即可用;可以拔线用电池。</span></p>
+  </section>
+
+  <section class="card">
+    <h2>2 · Pair with your watch <span class="zh">和手表配对</span></h2>
+    <ol>
+      <li>On iPhone, open Sotto and switch to <b>Advanced</b> mode. Make sure the watch has the build with <b>Camera</b> (Settings shows a “Camera” section).
+        <span class="zh">iPhone 上的腕语切到「进阶」模式,设置里能看到「随身相机」。</span></li>
+      <li>On Apple Watch, open Sotto's chat page. Next to the status dot is a camera light <span class="light gray"></span>. Tap it once with the camera nearby.
+        <span class="zh">手表打开腕语对话页,状态灯旁有一盏相机灯,相机放在旁边时点一下。</span></li>
+      <li>The light turns <span class="light green"></span> green within a few seconds and the board's small LED blinks twice. The watch remembers this camera (named <code>SottoCam-XXXX</code>) from now on.
+        <span class="zh">几秒内灯变绿,主板小灯闪两下,手表从此记住这台(名字形如 SottoCam-XXXX)。</span></li>
+      <li>Double-tap (or tap the green light) to take a photo and ask about it.
+        <span class="zh">之后双指互点两下(或点绿灯)= 拍一张并提问。</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>If something goes wrong <span class="zh">遇到问题</span></h2>
+    <details>
+      <summary>No port shows up <span class="zh">弹窗里没有端口</span></summary>
+      <p>Try another cable (charge-only cables don't work). If it still doesn't appear, hold the <b>B</b> (BOOT) button on the board while plugging in the cable, release it, then click Install again.
+        <span class="zh">换一根数据线。还不行:按住主板上的 B 键再插线,松开后重新点 Install。</span></p>
+    </details>
+    <details>
+      <summary>Install failed halfway <span class="zh">安装中途失败</span></summary>
+      <p>Unplug, plug back in, and click Install again. Re-installing is always safe.
+        <span class="zh">拔掉重插再装一次,重复安装没有风险。</span></p>
+    </details>
+    <details>
+      <summary>The watch light stays gray <span class="zh">手表上的灯一直是灰的</span></summary>
+      <p>After a minute without a connection the camera naps and only wakes briefly every ~10 seconds. Keep it close and tap the light again, or plug it into USB power to keep it awake. To switch to a different camera, open the file library on the watch and choose “Use a different camera”.
+        <span class="zh">相机一分钟没人连会小睡,每 10 秒左右醒一下。放近一点再点一次灯,或插上 USB 让它保持清醒。要换一台相机:手表素材库 → 相机照片 → 换一台相机。</span></p>
+    </details>
+    <details>
+      <summary>Check what's running <span class="zh">看相机在做什么</span></summary>
+      <p>After installing, the installer's <b>Logs &amp; Console</b> shows the camera's log. The line <code>advertising as SottoCam-XXXX</code> means it is ready to pair.
+        <span class="zh">装完后安装器里的「Logs &amp; Console」能看日志;出现 advertising as SottoCam-XXXX 就说明在等配对。</span></p>
+    </details>
+  </section>
+
+  <footer>Firmware <span id="ver">—</span> · <a href="../">Sotto</a> · <a href="../privacy.html">Privacy</a></footer>
+</main>
+<script>
+  fetch('manifest.json').then(r => r.json()).then(m => { document.getElementById('ver').textContent = m.version; }).catch(() => {});
+</script>
+</body>
+</html>

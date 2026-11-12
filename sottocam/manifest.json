@@ -1,0 +1,9 @@
+{
+  "name": "SottoCam",
+  "version": "2026.11.11-7917077",
+  "new_install_prompt_erase": false,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    { "chipFamily": "ESP32-S3", "parts": [ { "path": "SottoCam.bin", "offset": 0 } ] }
+  ]
+}
